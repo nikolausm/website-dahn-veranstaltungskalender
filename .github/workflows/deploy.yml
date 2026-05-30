@@ -1,0 +1,23 @@
+name: Deploy template
+
+on:
+  push:
+    branches: [main, preview]
+  workflow_dispatch:
+
+jobs:
+  deploy-preview:
+    if: github.ref_name == 'preview'
+    uses: Minicon-eG/.github/.github/workflows/deploy-cf-pages.yml@main
+    with:
+      site_name: template
+      domain: preview-template.minicon.eu
+    secrets: inherit
+
+  deploy-production:
+    if: github.ref_name == 'main'
+    uses: Minicon-eG/.github/.github/workflows/deploy-cf-pages.yml@main
+    with:
+      site_name: template
+      domain: template.minicon.eu
+    secrets: inherit
