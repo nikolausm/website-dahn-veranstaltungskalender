@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main, preview, 'claude/**']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Build
+        env:
+          # Nur für den Build-/Typecheck-Schritt – kein produktives Geheimnis.
+          AUTH_SECRET: ci-build-secret-placeholder-1234567890abcdef
+        run: npm run build
